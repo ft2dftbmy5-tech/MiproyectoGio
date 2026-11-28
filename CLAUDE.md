@@ -66,8 +66,32 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
       GitHub/el iPad los cargan al ver la página. Por eso no se puede hacer un PNG con los pósters
       salvo que se permita image.tmdb.org en la red del entorno.
 
+### Proyecto de clase 2: Informes financieros (28 nov 2026)
+12. El usuario mandó 7 informes anuales **10-K** (Palantir, Workday, Snowflake, Booking, Autodesk, eBay,
+    Palo Alto Networks) y pidió un proyecto nuevo. Eligió **carpeta dentro de MiproyectoGio**
+    (`informes-financieros/`) y solo **base de datos** como entregable.
+    - Informes en `informes-financieros/10-K/<TICKER>_10-K_<fecha presentación>.html`.
+    - Base de datos `informes-financieros/informes_financieros.db` (10.868 datos XBRL, mismas tablas que
+      `base-datos/documentos_sec.db`), generada con `scripts/crear_bd_informes.py` (reutiliza
+      `scripts/crear_base_datos.py`; lee nombre, CIK y fecha de cierre del propio informe).
+    - Imagen del catálogo `informes-financieros/catalogo.png`; `crear_imagen_catalogo.py` ahora acepta
+      `<base.db> <salida.html>` como argumentos.
+    - La vista `resumen_financiero` incluye ahora `NetIncomeLossAvailableToCommonStockholdersBasic`
+      (Booking etiqueta así su beneficio).
+    - README con tabla de cifras clave (ingresos, beneficio, activos) y consultas de ejemplo.
+
+### Consejos que le di al usuario
+- Este chat **es** Claude Code (no hay otro "Claude Code" aparte): la diferencia es con el chat normal
+  de Claude, que no tiene ordenador ni conexión con GitHub.
+- Claude Code no cuesta aparte en la suscripción, pero gasta el límite de uso más rápido (archivos
+  grandes, capturas, tareas de varios pasos). Recomendación: una sesión nueva por tarea grande.
+- Este entorno no puede abrir enlaces de Google Drive (red bloqueada): que descargue los archivos
+  y los adjunte en el chat, o que conecte Google Drive en Configuración → Conectores.
+
 ## Pendiente
 
+- [ ] ¿Quiere gráficos comparativos, fichas por empresa o Excel de los informes financieros?
+      (al crear el proyecto solo pidió la base de datos).
 - [ ] Preguntar **qué tiene que hacer en su clase** con los documentos de la SEC
       (resúmenes, comparación financiera, gráficos, preguntas…).
 - [ ] ¿Quiere ampliar la base de datos a los 17 documentos o exportarla a Excel/CSV?

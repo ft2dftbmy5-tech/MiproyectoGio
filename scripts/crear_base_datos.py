@@ -98,7 +98,7 @@ WHERE x.es_desglose = 0
   AND x.valor IS NOT NULL
   AND x.nombre_corto IN (
       'Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax',
-      'NetIncomeLoss', 'OperatingIncomeLoss', 'GrossProfit',
+      'NetIncomeLoss', 'NetIncomeLossAvailableToCommonStockholdersBasic', 'OperatingIncomeLoss', 'GrossProfit',
       'Assets', 'Liabilities', 'StockholdersEquity',
       'CashAndCashEquivalentsAtCarryingValue',
       'EarningsPerShareBasic', 'EarningsPerShareDiluted');

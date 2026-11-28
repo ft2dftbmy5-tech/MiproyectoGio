@@ -2,16 +2,18 @@
 
 Después se convierte en imagen (base-datos/catalogo.png) con un navegador.
 Uso (desde la raíz del repositorio):
-    python3 scripts/crear_imagen_catalogo.py
+    python3 scripts/crear_imagen_catalogo.py                       # base-datos/documentos_sec.db
+    python3 scripts/crear_imagen_catalogo.py <base.db> <salida.html>  # otra base de datos
 """
 
 import html
 import sqlite3
+import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-BD = RAIZ / "base-datos" / "documentos_sec.db"
-SALIDA = RAIZ / "base-datos" / "catalogo.html"
+BD = Path(sys.argv[1]).resolve() if len(sys.argv) > 2 else RAIZ / "base-datos" / "documentos_sec.db"
+SALIDA = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else RAIZ / "base-datos" / "catalogo.html"
 
 COLOR_TIPO = {"10-K": "#2563eb", "10-Q": "#0891b2", "DEF 14A": "#7c3aed", "DEFA14A": "#a855f7", "8-K": "#ea580c"}
 
@@ -62,10 +64,10 @@ SALIDA.write_text(f"""<!doctype html><html lang="es"><head><meta charset="utf-8"
 </style></head><body><div class="tarjeta">
   <header>
     <h1>Catálogo de la base de datos</h1>
-    <div class="sub">Documentos de la SEC incluidos en <b>documentos_sec.db</b></div>
+    <div class="sub">Documentos de la SEC incluidos en <b>{BD.name}</b></div>
     <div class="kpis">
       <div class="kpi"><b>{len(filas)}</b><span>documentos</span></div>
-      <div class="kpi"><b>{len(filas)}</b><span>empresas</span></div>
+      <div class="kpi"><b>{len({f[1] for f in filas})}</b><span>empresas</span></div>
       <div class="kpi"><b>{f"{total_datos:,}".replace(",", ".")}</b><span>datos extraídos</span></div>
     </div>
   </header>
