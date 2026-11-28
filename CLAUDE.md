@@ -80,6 +80,18 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
       (Booking etiqueta así su beneficio).
     - README con tabla de cifras clave (ingresos, beneficio, activos) y consultas de ejemplo.
 
+13. **App web "App reportes financieros"** (`app-informes/`), según una maqueta que mandó el usuario
+    (título; listado de empresas a la izquierda; gráfico de indicadores arriba a la derecha; hechos del
+    negocio en textos abajo). Usa las 7 empresas de `informes-financieros/`.
+    - Publicada como artifact privado: https://claude.ai/artifact/SZvSzzjDo8Hg1H4UjT46ef
+      (para actualizarla, republicar `app-informes/index.html` con esa URL).
+    - Se genera con `python3 scripts/crear_app_informes.py`: junta `plantilla.html` + cifras de la base de
+      datos (3 años) + `resumenes.json` (qué hace, cómo gana dinero, estrategia, riesgos, hechos; escritos
+      en español leyendo Item 1 e Item 1A de cada 10-K).
+    - Gráfico con Chart.js 4.4.1 desde cdnjs. Este entorno no puede cargar cdnjs: para probar la app en
+      local, servir chart.js desde npm con Playwright (`route`).
+    - Para añadir una empresa: añadir su 10-K a la base de datos, su resumen a `resumenes.json` y regenerar.
+
 ### Consejos que le di al usuario
 - Este chat **es** Claude Code (no hay otro "Claude Code" aparte): la diferencia es con el chat normal
   de Claude, que no tiene ordenador ni conexión con GitHub.
@@ -92,6 +104,7 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
 
 - [ ] ¿Quiere gráficos comparativos, fichas por empresa o Excel de los informes financieros?
       (al crear el proyecto solo pidió la base de datos).
+- [ ] ¿Quiere añadir más empresas a la app (p. ej. los 10-K de Coca-Cola, JPMorgan, Nike y Starbucks de `documentos-sec/`)?
 - [ ] Preguntar **qué tiene que hacer en su clase** con los documentos de la SEC
       (resúmenes, comparación financiera, gráficos, preguntas…).
 - [ ] ¿Quiere ampliar la base de datos a los 17 documentos o exportarla a Excel/CSV?

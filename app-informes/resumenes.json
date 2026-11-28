@@ -1,0 +1,163 @@
+{
+  "ADSK": {
+    "nombre": "Autodesk",
+    "que_hace": "Líder mundial en software de diseño 3D, ingeniería y entretenimiento. Sus programas se usan para diseñar edificios, infraestructuras, productos industriales, películas y videojuegos.",
+    "como_gana": "Vende suscripciones a su software profesional, a través de distribuidores y de forma directa. Una parte importante de sus ingresos viene de AutoCAD y de sus colecciones de productos.",
+    "estrategia": [
+      "Llevar el diseño y la fabricación a la nube, conectando los datos de todo el ciclo de un proyecto.",
+      "Software para arquitectura, ingeniería y construcción (AEC), para fabricación y para medios y entretenimiento.",
+      "Ayudar a sus clientes a simular y analizar sus diseños antes de construir, para ahorrar tiempo y dinero.",
+      "Reorganizar ventas y operaciones (planes de reestructuración) para ganar eficiencia."
+    ],
+    "riesgos": [
+      "Competencia creciente y cambios tecnológicos rápidos.",
+      "Depende mucho de pocos productos, sobre todo de AutoCAD.",
+      "Dificultad para prever cuántos clientes renuevan su suscripción.",
+      "Riesgos internacionales: divisas, impuestos, regulación y situación política.",
+      "Gestionar bien el uso de la inteligencia artificial en sus productos.",
+      "Ciberataques que comprometan sus servicios o los datos de sus clientes."
+    ],
+    "hechos": [
+      "Sus ingresos crecieron un 18 % en su último año fiscal (de 6.131 a 7.206 millones de dólares).",
+      "Su año fiscal termina el 31 de enero."
+    ]
+  },
+  "BKNG": {
+    "nombre": "Booking Holdings",
+    "que_hace": "La mayor empresa de reservas de viajes en línea. Opera cinco marcas: Booking.com, Priceline, Agoda, KAYAK y OpenTable, que cubren alojamiento, vuelos, coches, actividades y restaurantes.",
+    "como_gana": "Casi todos sus ingresos vienen de facilitar reservas de viajes: cobra comisiones a hoteles y otros proveedores, o actúa como vendedor del viaje. También gana con publicidad (KAYAK) y reservas de restaurantes (OpenTable).",
+    "estrategia": [
+      "\"Connected Trip\": que planificar, reservar y viajar sea un único proceso sencillo y personalizado.",
+      "Añadir funciones de IA generativa para viajeros y socios, y aliarse con empresas líderes de IA.",
+      "Ampliar el programa de fidelidad Genius de Booking.com a más servicios.",
+      "Crecer en alojamientos alternativos (apartamentos, casas), en pagos y en vuelos.",
+      "Programa de Transformación para ganar eficiencia y reinvertir en prioridades estratégicas."
+    ],
+    "riesgos": [
+      "Caídas o interrupciones del sector de viajes (crisis, pandemias, conflictos).",
+      "Competencia intensa que puede reducir su cuota de mercado.",
+      "Dependencia de hoteles, buscadores (como Google) y otros terceros.",
+      "Normas cambiantes sobre alquileres turísticos en muchas ciudades.",
+      "Riesgos legales y de reputación por el uso de IA generativa.",
+      "Retener y atraer empleados muy cualificados."
+    ],
+    "hechos": [
+      "En 2025 logró un récord anual de noches de hotel reservadas (\"room nights\").",
+      "Cotiza en el NASDAQ con el símbolo BKNG."
+    ]
+  },
+  "EBAY": {
+    "nombre": "eBay",
+    "que_hace": "Uno de los mayores mercados en línea del mundo, fundado en 1995 en San José (California). Conecta a millones de compradores y vendedores en más de 190 mercados.",
+    "como_gana": "No vende productos propios: cobra comisiones por cada venta realizada en su plataforma, y además gana con publicidad para vendedores (Promoted Listings) y con servicios de envío.",
+    "estrategia": [
+      "Reinventar el comercio electrónico para los \"entusiastas\" (coleccionistas, aficionados) con compras de confianza.",
+      "Tres pilares: experiencias relevantes, soluciones escalables e innovaciones \"mágicas\".",
+      "Usar IA y sus 30 años de datos para personalizar la búsqueda y simplificar las ventas.",
+      "Tener éxito cuando sus vendedores tienen éxito."
+    ],
+    "riesgos": [
+      "Competencia intensa de otras tiendas y mercados en línea.",
+      "Sus resultados dependen del consumo y de la confianza de los compradores.",
+      "Cambios en las políticas de comercio internacional (aranceles), clave para sus ventas entre países.",
+      "Fraude en la plataforma y costes de sus programas de protección al comprador.",
+      "Ciberataques y caídas de sus sistemas.",
+      "Mantener el ritmo de la IA y de lo que esperan los consumidores."
+    ],
+    "hechos": [
+      "En 2025 movió cerca de 80.000 millones de dólares en ventas (GMV).",
+      "Tiene 135 millones de compradores en todo el mundo."
+    ]
+  },
+  "PANW": {
+    "nombre": "Palo Alto Networks",
+    "que_hace": "Empresa global de ciberseguridad basada en inteligencia artificial, fundada en 2005 y con sede en Santa Clara (California). Protege redes, nubes, dispositivos, identidades y aplicaciones de IA de las empresas.",
+    "como_gana": "Vende equipos (cortafuegos), suscripciones de seguridad en la nube y servicios de soporte, sobre todo a grandes empresas y gobiernos.",
+    "estrategia": [
+      "\"Plataformización\": reunir muchos productos de seguridad en pocas plataformas integradas para que el cliente simplifique.",
+      "Network & AI Security: cortafuegos de nueva generación y acceso seguro (SASE, Prisma Access y Prisma Browser).",
+      "Seguridad para aplicaciones y agentes de IA, con IA y automatización en toda la oferta.",
+      "Ganar grandes clientes y vender más productos a los que ya tiene."
+    ],
+    "riesgos": [
+      "Condiciones económicas desfavorables y tensión geopolítica.",
+      "Competencia intensa, incluida la de los grandes proveedores de nube y empresas de IA.",
+      "Que su crecimiento reciente no se mantenga, o perder rentabilidad.",
+      "Resultados que varían mucho de un trimestre a otro.",
+      "Bajadas de precio que reduzcan ingresos y márgenes.",
+      "Ventas a gobiernos, con normas y riesgos especiales."
+    ],
+    "hechos": [
+      "Su año fiscal termina el 31 de julio: es el informe más reciente (presentado en septiembre de 2026).",
+      "Su beneficio neto cayó en los dos últimos años aunque sus ventas siguieron creciendo."
+    ]
+  },
+  "PLTR": {
+    "nombre": "Palantir Technologies",
+    "que_hace": "Crea software para que organizaciones integren sus datos, decisiones y operaciones a gran escala. Fundada en 2003, empezó trabajando para los servicios de inteligencia de EE. UU. en antiterrorismo y luego se abrió a empresas.",
+    "como_gana": "Contratos con gobiernos y empresas para usar sus plataformas de software. Un número reducido de clientes aporta una parte importante de sus ingresos.",
+    "estrategia": [
+      "Cuatro plataformas: Gotham (defensa e inteligencia), Foundry (datos para empresas), Apollo (despliegue continuo) y AIP (inteligencia artificial).",
+      "AIP, lanzada en 2023, conecta modelos de lenguaje (LLM) con los datos de cada cliente para crear agentes y automatizaciones.",
+      "Convertir Foundry en el \"sistema operativo\" de empresas y de sectores enteros.",
+      "Crecer en clientes comerciales además de en gobiernos."
+    ],
+    "riesgos": [
+      "Que no pueda mantener su fuerte crecimiento de ingresos.",
+      "Pocos clientes concentran una parte grande de sus ingresos.",
+      "Ciclos de venta largos, caros e impredecibles.",
+      "Que no cobre todo el valor de sus contratos.",
+      "Su reputación puede verse afectada por la atención mediática a la empresa o a sus líderes.",
+      "Desarrollar y desplegar con éxito nuevas tecnologías de IA."
+    ],
+    "hechos": [
+      "Sus ingresos crecieron un 56 % en 2025 (de 2.866 a 4.475 millones de dólares).",
+      "Su beneficio neto se multiplicó por 3,5 en un año."
+    ]
+  },
+  "SNOW": {
+    "nombre": "Snowflake",
+    "que_hace": "Plataforma de datos en la nube (\"AI Data Cloud\") que permite a las organizaciones reunir todos sus datos en un solo lugar, analizarlos, aplicarles IA, crear aplicaciones y compartirlos de forma segura.",
+    "como_gana": "Modelo de consumo: los clientes pagan según lo que usan (almacenamiento y capacidad de cálculo), en lugar de una suscripción fija.",
+    "estrategia": [
+      "Poner los datos y la IA en el centro: la visión de un mundo donde datos e IA convierten posibilidades en realidad.",
+      "Acabar con los \"silos de datos\": compartir datos dentro y fuera de la empresa sin copiarlos.",
+      "Arquitectura nativa de la nube con tres capas independientes: almacenamiento, cálculo y servicios.",
+      "Servicio sin mantenimiento de infraestructura para el cliente."
+    ],
+    "riesgos": [
+      "Historial de pérdidas: puede no llegar a ser rentable.",
+      "Competencia de gigantes de la nube (AWS, Azure, Google Cloud), que además son sus proveedores.",
+      "Crecimiento rápido con poca historia, lo que dificulta prever resultados.",
+      "Necesita ejecutar bien su estrategia de IA.",
+      "Caídas o fallos de su plataforma o de la nube pública en la que funciona."
+    ],
+    "hechos": [
+      "Es la única de las 7 empresas con pérdidas: −1.332 millones de dólares en su último año fiscal.",
+      "Aun así genera caja: su flujo de caja operativo fue positivo (1.222 millones)."
+    ]
+  },
+  "WDAY": {
+    "nombre": "Workday",
+    "que_hace": "Plataforma empresarial de IA para gestionar personas, dinero y agentes de IA: software en la nube de recursos humanos, finanzas, compras y planificación.",
+    "como_gana": "Suscripciones a sus aplicaciones en la nube, vendidas directamente y a través de socios, normalmente con contratos de varios años.",
+    "estrategia": [
+      "Integrar la IA en toda su plataforma (\"Workday AI\") y lanzar agentes de IA para contratar, gestionar finanzas y atender a empleados.",
+      "Una plataforma única para recursos humanos, finanzas, proveedores y planificación.",
+      "Crecer con su red de socios y fuera de EE. UU.",
+      "Valores centrales: empleados, servicio al cliente, innovación, integridad, diversión y rentabilidad."
+    ],
+    "riesgos": [
+      "Ataques informáticos o accesos no autorizados a datos de clientes.",
+      "Caídas de sus centros de datos o de sus aplicaciones.",
+      "Competencia intensa, incluida la de nuevas soluciones nativas de IA.",
+      "Leyes de privacidad cambiantes en distintos países.",
+      "Prever la renovación de suscripciones; los cambios en ventas tardan en notarse en los resultados.",
+      "Contratos con gobiernos y su regulación."
+    ],
+    "hechos": [
+      "Más de 11.500 organizaciones usan Workday, con más de 75 millones de usuarios.",
+      "Lo usa más del 65 % de las empresas de la lista Fortune 500."
+    ]
+  }
+}
