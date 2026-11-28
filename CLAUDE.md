@@ -1,0 +1,55 @@
+# Memoria del proyecto MiproyectoGio
+
+Este archivo guarda el contexto de las sesiones anteriores con Claude Code.
+Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualizado.**
+
+## Sobre el usuario y cómo trabajar con él
+
+- Trabaja desde un **iPad** (Safari, Chrome y la app de GitHub). No tiene ordenador a mano.
+- Escribe y prefiere respuestas en **español**.
+- Está **empezando con GitHub y la programación**: explica paso a paso, en lenguaje sencillo y sin tecnicismos.
+- Suele mandar **capturas de pantalla** para pedir orientación. Describe qué botón tocar y dónde está en su pantalla.
+- Antes de construir algo grande, explica primero el plan y espera su visto bueno si lo pide.
+
+## Configuración (hecha el 28 nov 2026)
+
+- Repositorio: `ft2dftbmy5-tech/MiproyectoGio`, **público**, descripción "clase de Gio". Rama: `main`.
+- La app de Claude está instalada en su cuenta de GitHub con acceso a **todos** sus repositorios.
+- Claude puede leer y subir cambios (push) a este repositorio. Probado y funcionando.
+
+## Historial de lo que hicimos
+
+### Sesión 1 (28 nov 2026)
+1. Explicamos qué es Claude Code y qué puede hacer.
+2. El usuario creó el repositorio en GitHub con ayuda paso a paso y lo conectamos a la sesión.
+3. Claude creó el `README.md` inicial.
+4. El usuario mandó por el chat **14 documentos de la SEC** (formato HTML). Claude los organizó en
+   `documentos-sec/<empresa>/<fecha>_<tipo>.html` y escribió `documentos-sec/README.md`
+   con la explicación de cada tipo de documento y una tabla con todos los archivos:
+   - Alphabet: 10-Q (jun 2026), 8-K (ago 2026)
+   - Amazon: DEFA14A (2026, presentación sobre propuestas de accionistas)
+   - Apple: 10-Q (jun 2026)
+   - Coca-Cola: 10-K (2024), DEFA14A (2026)
+   - JPMorgan Chase: 10-K (2025)
+   - McDonald's: DEFA14A (2026), 8-K (sep 2026, objetivos de la estrategia "NEXT")
+   - Microsoft: DEFA14A (nov 2025, comunicado a empleados sobre la propuesta 9)
+   - Nike: 10-K (año fiscal hasta may 2025), DEF 14A (2026)
+   - Tesla: DEF 14A (2025)
+   - Walmart: DEFA14A (2026)
+5. Hablamos de por qué conviene **trabajar en el chat de Claude** (donde se hace el trabajo)
+   y **guardar en GitHub** (donde queda guardado de forma permanente y se puede compartir).
+6. Se creó este archivo de memoria.
+
+## Pendiente
+
+- [ ] Preguntar **qué tiene que hacer en su clase** con los documentos de la SEC
+      (resúmenes, comparación financiera, gráficos, preguntas…).
+- [ ] Decidir si quiere que el repositorio pase a ser **privado** (Settings → Change visibility).
+
+## Reglas para Claude
+
+- Al terminar un trabajo, **guárdalo siempre en GitHub** (commit + push a `main`).
+  El entorno de Claude es temporal: lo que no se sube se pierde.
+- **Actualiza este archivo** cuando hagamos algo importante: añade una entrada al historial
+  y actualiza la lista de pendientes.
+- **No incluyas datos personales** (correo, etc.) en el repositorio: es público.
