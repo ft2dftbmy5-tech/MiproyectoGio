@@ -1,4 +1,4 @@
-"""Crea la app web app-informes/index.html a partir de:
+"""Crea la app web (app-informes/index.html para la web y app-informes/artifact.html para Claude) a partir de:
   - informes-financieros/informes_financieros.db  (cifras de los informes 10-K)
   - app-informes/resumenes.json                   (resumen del negocio de cada empresa, en español)
   - app-informes/plantilla.html                   (diseño de la app)
@@ -93,7 +93,16 @@ def main():
 
     plantilla = (CARPETA / "plantilla.html").read_text(encoding="utf-8")
     datos_json = json.dumps(empresas, ensure_ascii=False, separators=(",", ":"))
-    (CARPETA / "index.html").write_text(plantilla.replace("/*__DATOS__*/[]", datos_json), encoding="utf-8")
+    pagina = plantilla.replace("/*__DATOS__*/[]", datos_json.replace("<", "\\u003c"))
+    # Versión para Claude (artifact): solo el contenido; Claude añade el resto de la página al publicar.
+    (CARPETA / "artifact.html").write_text(pagina, encoding="utf-8")
+    # Versión web (GitHub Pages): página HTML completa.
+    cabeza, cuerpo = pagina.split('<div class="app">', 1)
+    (CARPETA / "index.html").write_text(
+        '<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        + cabeza + '</head>\n<body>\n<div class="app">' + cuerpo + '\n</body>\n</html>\n',
+        encoding="utf-8")
     (CARPETA / "datos.json").write_text(json.dumps(empresas, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Creada {CARPETA.relative_to(RAIZ)}/index.html con {len(empresas)} empresas")
 

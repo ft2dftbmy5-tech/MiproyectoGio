@@ -17,7 +17,8 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
 .app { max-width: 1320px; margin: 0 auto; padding-block: 8px 24px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 8px; }
@@ -110,6 +111,43 @@ header p { margin: 0; color: var(--gris); font-size: 13px; }
   .grafico { height: 260px; } .kpi .valor { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .banner { transition: none; } }
+
+/* Chat con la IA */
+.chat { padding: 22px 24px 20px; display: grid; gap: 14px; }
+.chat-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
+.chat-cab h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.chat-sub { margin: 2px 0 0; color: var(--gris); font-size: 13px; }
+.chat-ajustes { background: var(--elev); border-radius: 8px; padding: 14px; display: grid; gap: 8px; }
+.chat-ajustes label { font-size: 13px; font-weight: 600; }
+.chat-ajustes input { width: 100%; background: var(--elev2); border: 1px solid #3a3a3a; border-radius: 6px; color: var(--texto);
+  font: inherit; font-size: 14px; padding: 8px 10px; }
+.chat-ajustes input:focus-visible, .chat-form textarea:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+.fila-clave { display: flex; flex-wrap: wrap; gap: 8px; }
+.fila-clave input { flex: 1 1 220px; width: auto; }
+.nota-clave { margin: 0; font-size: 12px; color: var(--gris); }
+.estado-clave { font-size: 13px; }
+.btn-verde { border: 0; background: var(--verde); color: #000; font: inherit; font-weight: 700; font-size: 14px;
+  border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+.btn-verde:hover { background: #3be477; }
+.btn-verde:disabled { opacity: .5; cursor: default; }
+.btn-verde:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.chat-msgs { display: grid; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+.chat-msgs:empty { display: none; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.msg.usuario { justify-self: end; background: var(--verde); color: #000; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.msg.ia { justify-self: start; background: var(--elev); color: #e8e8e8; border-bottom-left-radius: 4px; }
+.msg.ia p { margin: 0 0 8px; max-width: none; color: inherit; } .msg.ia p:last-child { margin-bottom: 0; }
+.msg.ia ul { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 3px; color: inherit; }
+.msg.ia strong { color: #fff; }
+.msg.error { justify-self: stretch; max-width: none; background: #3a1d20; color: #ffd6da; }
+.msg.error a { color: #fff; font-weight: 700; }
+.msg.pensando { color: var(--gris); font-style: italic; }
+.chat-sugerencias { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-form { display: flex; gap: 8px; align-items: flex-end; background: var(--elev); border-radius: 12px; padding: 8px; }
+.chat-form textarea { flex: 1; min-width: 0; resize: none; background: transparent; border: 0; color: var(--texto);
+  font: inherit; font-size: 15px; line-height: 1.4; padding: 6px 8px; max-height: 140px; }
+.chat-form textarea::placeholder { color: var(--gris); }
+@media (max-width: 560px) { .chat { padding-left: 16px; padding-right: 16px; } .msg { max-width: 95%; } }
 </style>
 
 <div class="app">
@@ -152,6 +190,35 @@ header p { margin: 0; color: var(--gris); font-size: 13px; }
       </section>
 
       <section class="panel hechos" aria-label="Hechos importantes del negocio" id="hechos"></section>
+      <section class="panel chat" aria-labelledby="chat-titulo">
+        <div class="chat-cab">
+          <div>
+            <h2 id="chat-titulo">Pregúntale a la IA</h2>
+            <p class="chat-sub" id="chat-sub"></p>
+          </div>
+          <button type="button" class="chip" id="chat-ajustes-btn" aria-expanded="false" aria-controls="chat-ajustes">Clave de OpenAI</button>
+        </div>
+        <div class="chat-ajustes" id="chat-ajustes" hidden>
+          <div class="estado-clave" id="chat-estado-clave"></div>
+          <label for="chat-clave">Tu clave de API de OpenAI</label>
+          <div class="fila-clave">
+            <input id="chat-clave" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+            <button type="button" class="btn-verde" id="chat-guardar">Guardar</button>
+            <button type="button" class="chip" id="chat-borrar">Borrar clave</button>
+          </div>
+          <label for="chat-modelo">Modelo</label>
+          <input id="chat-modelo" type="text" autocomplete="off" spellcheck="false">
+          <p class="nota-clave">La clave se guarda solo en este navegador, nunca en GitHub ni en la página. Cada pregunta
+            se envía directamente a OpenAI y se cobra en tu cuenta de OpenAI. Si usas un iPad compartido, pulsa
+            «Borrar clave» al terminar.</p>
+        </div>
+        <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+        <div class="chat-sugerencias" id="chat-sugerencias" role="group" aria-label="Preguntas sugeridas"></div>
+        <form class="chat-form" id="chat-form">
+          <textarea id="chat-input" rows="1" aria-label="Escribe tu pregunta"></textarea>
+          <button type="submit" class="btn-verde" id="chat-enviar">Enviar</button>
+        </form>
+      </section>
     </main>
   </div>
 </div>
@@ -369,6 +436,7 @@ function pintar() {
   pintarIndicadores(emp);
   pintarGrafico(emp);
   pintarHechos(emp);
+  pintarChat(emp);
 }
 
 function seleccionar(ticker) {
@@ -387,6 +455,190 @@ document.getElementById("modo-comparar").addEventListener("click", () => { estad
 window.addEventListener("hashchange", () => { desdeHash(); pintar(); });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => pintar());
 new MutationObserver(() => pintar()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+// ---------- Chat con la IA (OpenAI, modelo gpt-6-luna) ----------
+const OPENAI_URL = "https://api.openai.com/v1/responses";
+const MODELO_DEFECTO = "gpt-6-luna";
+const WEB_URL = "https://ft2dftbmy5-tech.github.io/MiproyectoGio/app-informes/";
+const chats = {};          // ticker -> [{role: "user"|"assistant", content}]
+let enviando = false;
+
+const leerLS = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
+const guardarLS = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
+const clave = () => leerLS("openai_clave");
+const modelo = () => leerLS("openai_modelo") || MODELO_DEFECTO;
+const escHTML = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Markdown sencillo (negritas, listas, títulos) sobre texto ya escapado.
+function mdSencillo(texto) {
+  const lineas = escHTML(texto).split("\n");
+  let html = "", lista = false;
+  const inline = (t) => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  for (const l of lineas) {
+    const item = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    if (item) { if (!lista) { html += "<ul>"; lista = true; } html += `<li>${inline(item[1])}</li>`; continue; }
+    if (lista) { html += "</ul>"; lista = false; }
+    const tit = l.match(/^#{1,6}\s+(.*)$/);
+    if (tit) html += `<p><strong>${inline(tit[1])}</strong></p>`;
+    else if (l.trim()) html += `<p>${inline(l)}</p>`;
+  }
+  return html + (lista ? "</ul>" : "");
+}
+
+function cifrasMillones(e) {
+  const out = {};
+  for (const [k, s] of Object.entries(e.datos)) {
+    out[k] = Object.fromEntries(Object.entries(s.valores).map(([f, v]) => [f, Math.round(v / 1e6)]));
+  }
+  return out;
+}
+
+function instrucciones(emp) {
+  const todas = EMPRESAS.map((e) => ({ ticker: e.ticker, nombre: e.nombre, sector: e.sector,
+    cierre_ultimo_año_fiscal: e.cierre, cifras_millones_usd: cifrasMillones(e) }));
+  return `Eres un analista financiero que ayuda a un estudiante a entender informes anuales (10-K) de empresas de EE. UU.
+Responde SIEMPRE en español sencillo, sin tecnicismos innecesarios (si usas uno, explícalo en pocas palabras).
+
+Empresa sobre la que pregunta: ${emp.nombre} (${emp.ticker}), sector: ${emp.sector}.
+Informe: 10-K del año fiscal cerrado el ${emp.cierre}, presentado ante la SEC el ${emp.presentado}.
+
+Resumen del negocio de ${emp.nombre} (sacado de su 10-K):
+${JSON.stringify(emp.resumen || {}, null, 1)}
+
+Cifras de las 7 empresas disponibles, en millones de dólares, por fecha de cierre de cada año fiscal
+(ingresos, beneficio_bruto, beneficio_operativo, beneficio_neto, flujo_caja_operativo, id = investigación y desarrollo,
+activos, pasivos, patrimonio, caja; las de balance son el valor en esa fecha):
+${JSON.stringify(todas)}
+
+Reglas:
+- Usa SOLO estos datos. Si te preguntan algo que no está aquí, dilo claramente y no inventes cifras.
+- Puedes calcular márgenes, crecimientos y comparaciones con estos datos; muestra el cálculo de forma breve.
+- Para el estado de resultados, explica cómo se pasa de ingresos a beneficio operativo y a beneficio neto con las cifras disponibles.
+- Cada empresa cierra su año fiscal en una fecha distinta: avísalo al comparar.
+- No des recomendaciones de inversión (comprar o vender acciones).
+- Sé breve: máximo unas 200 palabras, con listas cuando ayuden. Escribe los números con formato español (1.234,5).`;
+}
+
+function textoRespuesta(d) {
+  if (typeof d.output_text === "string") return d.output_text;
+  return (d.output || []).filter((o) => o.type === "message")
+    .flatMap((o) => o.content || []).filter((c) => c.type === "output_text").map((c) => c.text).join("\n").trim();
+}
+
+function pintarChat(emp) {
+  document.getElementById("chat-sub").textContent =
+    `Conversa sobre la estrategia, las cifras y el estado de resultados de ${emp.nombre}. Modelo: ${modelo()} (OpenAI).`;
+  document.getElementById("chat-input").placeholder = `Pregunta sobre ${emp.nombre}…`;
+  const cont = document.getElementById("chat-msgs");
+  cont.innerHTML = "";
+  for (const m of chats[emp.ticker] || []) {
+    const div = document.createElement("div");
+    div.className = "msg " + (m.role === "user" ? "usuario" : m.error ? "ia error" : "ia");
+    if (m.role === "user") div.textContent = m.content; else div.innerHTML = m.html || mdSencillo(m.content);
+    cont.append(div);
+  }
+  if (enviando && enviando === emp.ticker) {
+    const p = document.createElement("div"); p.className = "msg ia pensando"; p.textContent = "Pensando…"; cont.append(p);
+  }
+  cont.scrollTop = cont.scrollHeight;
+  const sug = document.getElementById("chat-sugerencias");
+  sug.innerHTML = "";
+  if (!(chats[emp.ticker] || []).length) {
+    for (const q of [`¿Cuál es la estrategia de ${emp.nombre}?`, "Explícame su estado de resultados",
+                     "¿Cómo han evolucionado sus márgenes?", "Compárala con las otras empresas", "¿Cuáles son sus mayores riesgos?"]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = q;
+      b.addEventListener("click", () => preguntar(q));
+      sug.append(b);
+    }
+  }
+  pintarEstadoClave();
+}
+
+function pintarEstadoClave() {
+  const c = clave();
+  document.getElementById("chat-estado-clave").innerHTML = c
+    ? `<span class="sube">●</span> Clave guardada en este navegador (termina en …${escHTML(c.slice(-4))}).`
+    : `<span class="baja">●</span> Aún no hay clave. Pégala abajo y pulsa «Guardar».`;
+  document.getElementById("chat-modelo").value = modelo();
+}
+
+function abrirAjustes(abrir) {
+  const panel = document.getElementById("chat-ajustes");
+  panel.hidden = !abrir;
+  document.getElementById("chat-ajustes-btn").setAttribute("aria-expanded", String(abrir));
+  if (abrir) { pintarEstadoClave(); document.getElementById("chat-clave").focus(); }
+}
+
+async function preguntar(texto) {
+  const emp = EMPRESAS.find((e) => e.ticker === estado.ticker);
+  texto = texto.trim();
+  if (!emp || !texto || enviando) return;
+  if (!clave()) { abrirAjustes(true); return; }
+  const hist = (chats[emp.ticker] ||= []);
+  hist.push({ role: "user", content: texto });
+  enviando = emp.ticker;
+  document.getElementById("chat-enviar").disabled = true;
+  pintarChat(emp);
+  let respuesta;
+  try {
+    const r = await fetch(OPENAI_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + clave() },
+      body: JSON.stringify({
+        model: modelo(),
+        instructions: instrucciones(emp),
+        input: hist.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content })),
+        reasoning: { effort: "low" },
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const msg = d?.error?.message || `Error ${r.status}`;
+      const ayuda = r.status === 401 ? "La clave de OpenAI no es válida. Revísala en «Clave de OpenAI»."
+        : r.status === 429 ? "OpenAI rechazó la petición por límite de uso o falta de saldo en tu cuenta."
+        : r.status === 404 || /model/i.test(msg) ? `El modelo «${modelo()}» no está disponible para tu cuenta. Prueba otro en «Clave de OpenAI».`
+        : "OpenAI devolvió un error.";
+      respuesta = { role: "assistant", error: true, content: `${ayuda}\n\nDetalle: ${msg}` };
+    } else {
+      respuesta = { role: "assistant", content: textoRespuesta(d) || "(La IA no devolvió texto.)" };
+    }
+  } catch {
+    respuesta = { role: "assistant", error: true, content: "",
+      html: `No se pudo conectar con OpenAI. Si estás viendo la app dentro de Claude, esa versión no puede conectarse a
+        servicios externos: abre la versión web, <a href="${WEB_URL}#${emp.ticker}" target="_blank" rel="noopener">${WEB_URL}</a>.
+        Si ya estás en la versión web, revisa tu conexión a internet.` };
+  }
+  hist.push(respuesta);
+  enviando = false;
+  document.getElementById("chat-enviar").disabled = false;
+  if (estado.ticker === emp.ticker) pintarChat(emp);
+}
+
+document.getElementById("chat-ajustes-btn").addEventListener("click", () =>
+  abrirAjustes(document.getElementById("chat-ajustes").hidden));
+document.getElementById("chat-guardar").addEventListener("click", () => {
+  const inp = document.getElementById("chat-clave");
+  if (inp.value.trim()) guardarLS("openai_clave", inp.value.trim());
+  guardarLS("openai_modelo", document.getElementById("chat-modelo").value.trim() === MODELO_DEFECTO ? "" : document.getElementById("chat-modelo").value.trim());
+  inp.value = "";
+  pintarEstadoClave();
+  pintar();
+  if (clave()) abrirAjustes(false);
+});
+document.getElementById("chat-borrar").addEventListener("click", () => {
+  guardarLS("openai_clave", ""); document.getElementById("chat-clave").value = ""; pintarEstadoClave();
+});
+const entrada = document.getElementById("chat-input");
+entrada.addEventListener("input", () => { entrada.style.height = "auto"; entrada.style.height = entrada.scrollHeight + "px"; });
+entrada.addEventListener("keydown", (ev) => {
+  if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); document.getElementById("chat-form").requestSubmit(); }
+});
+document.getElementById("chat-form").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const t = entrada.value; entrada.value = ""; entrada.style.height = "auto";
+  preguntar(t);
+});
 
 desdeHash();
 pintarLista();
