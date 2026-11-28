@@ -58,6 +58,13 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
 10. Se creó una **imagen del catálogo** (`base-datos/catalogo.png`, generada desde `catalogo.html` con
     `scripts/crear_imagen_catalogo.py` + captura con Playwright). Aparece en `base-datos/README.md`.
     Al usuario le gusta ver los resultados como imagen: es lo más cómodo en el iPad.
+11. Mandó `tmdb_2020s.xlsx` (100 películas de 2021-2026, datos de TMDB: título, año, géneros, director,
+    actor, presupuesto, recaudación, valoración, sinopsis, URL del póster…). Se guardó en
+    `peliculas/tmdb_2020s.xlsx` y se creó el **catálogo con pósters** `peliculas/README.md`
+    (galería de 4 por fila + ficha de cada película), generado con `scripts/crear_catalogo_peliculas.py`.
+    - Los pósters NO se descargan: la red de este entorno bloquea image.tmdb.org. Se enlazan por URL y
+      GitHub/el iPad los cargan al ver la página. Por eso no se puede hacer un PNG con los pósters
+      salvo que se permita image.tmdb.org en la red del entorno.
 
 ## Pendiente
 
