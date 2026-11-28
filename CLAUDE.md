@@ -92,6 +92,11 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
       local, servir chart.js desde npm con Playwright (`route`).
     - Para añadir una empresa: añadir su 10-K a la base de datos, su resumen a `resumenes.json` y regenerar.
 
+14. El usuario pidió un **diseño "tipo Spotify"** para el catálogo de informes financieros (eligió solo esa
+    tabla, no la app ni el catálogo de `base-datos/`). Nuevo script `scripts/crear_imagen_catalogo_oscuro.py`
+    (fondo oscuro, acento verde, cabecera tipo playlist con portada de 4 tickers, filas numeradas tipo lista
+    de canciones con "portada" de color por empresa). Regenera `informes-financieros/catalogo.png`.
+
 ### Consejos que le di al usuario
 - Este chat **es** Claude Code (no hay otro "Claude Code" aparte): la diferencia es con el chat normal
   de Claude, que no tiene ordenador ni conexión con GitHub.

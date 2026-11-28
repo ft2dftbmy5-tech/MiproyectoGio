@@ -73,7 +73,7 @@ ORDER BY fecha_fin;
 
 ```
 python3 scripts/crear_bd_informes.py
-python3 scripts/crear_imagen_catalogo.py informes-financieros/informes_financieros.db informes-financieros/catalogo.html
+python3 scripts/crear_imagen_catalogo_oscuro.py informes-financieros/informes_financieros.db informes-financieros/catalogo.html "Informes financieros"
 ```
 
 (La imagen `catalogo.png` se saca de `catalogo.html` con un navegador.)

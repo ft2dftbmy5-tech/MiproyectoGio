@@ -1,104 +1,133 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
 <style>
-  body { margin:0; background:#f1f5f9; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#0f172a; }
-  .tarjeta { width:1180px; margin:32px; background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,.08); overflow:hidden; }
-  header { padding:28px 32px 20px; border-bottom:1px solid #e2e8f0; }
-  h1 { margin:0 0 6px; font-size:26px; }
-  .sub { color:#64748b; font-size:15px; }
-  .kpis { display:flex; gap:16px; margin-top:18px; }
-  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 16px; }
-  .kpi b { display:block; font-size:22px; } .kpi span { color:#64748b; font-size:13px; }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th { text-align:left; background:#f8fafc; color:#475569; font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:12px 16px; }
-  td { padding:14px 16px; border-top:1px solid #f1f5f9; vertical-align:middle; }
-  .emp { display:flex; align-items:center; gap:12px; }
-  .ticker { background:#0f172a; color:#fff; font-weight:700; font-size:12px; border-radius:6px; padding:6px 8px; min-width:40px; text-align:center; }
-  .sector { color:#64748b; font-size:12px; margin-top:2px; }
-  .tipo { color:#fff; font-weight:600; font-size:12px; border-radius:999px; padding:4px 10px; white-space:nowrap; }
-  .mono { font-family:ui-monospace,Menlo,monospace; white-space:nowrap; }
-  .desc { color:#334155; max-width:380px; }
-  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .nulo { color:#94a3b8; font-style:italic; }
-  footer { padding:14px 32px; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; }
+  :root { --bg:#121212; --panel:#181818; --fila:#1f1f1f; --texto:#ffffff; --gris:#a7a7a7; --linea:#2a2a2a; --verde:#1ed760; }
+  body { margin:0; background:var(--bg); font-family:Figtree,"Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--texto); }
+  .tarjeta { width:1180px; background:var(--bg); overflow:hidden; }
+  .cabecera { display:flex; gap:28px; align-items:flex-end; padding:40px 32px 28px;
+    background:linear-gradient(180deg,#1c6b45 0%,#164a33 55%,var(--bg) 100%); }
+  .portada-grande { width:200px; height:200px; flex:none; border-radius:6px; box-shadow:0 8px 40px rgba(0,0,0,.55);
+    display:grid; grid-template-columns:1fr 1fr; overflow:hidden; }
+  .portada-grande div { display:grid; place-items:center; font-weight:800; font-size:20px; letter-spacing:.02em; color:rgba(255,255,255,.92); }
+  .etiqueta { font-size:14px; font-weight:500; }
+  h1 { margin:6px 0 14px; font-size:76px; line-height:1; font-weight:800; letter-spacing:-.04em; }
+  .meta { font-size:14px; color:#e6e6e6; } .meta b { color:#fff; } .meta .punto { margin:0 6px; }
+  .acciones { display:flex; align-items:center; gap:24px; padding:20px 32px 12px; }
+  .play { width:56px; height:56px; border-radius:50%; background:var(--verde); display:grid; place-items:center; }
+  .play svg { width:22px; height:22px; margin-left:3px; fill:#000; }
+  .acciones .mas { color:var(--gris); font-size:28px; letter-spacing:2px; line-height:1; }
+  .lista { padding:0 32px 24px; }
+  .cols, .fila { display:grid; grid-template-columns:40px minmax(0,4.2fr) minmax(0,2fr) 110px 90px; align-items:center; gap:16px; }
+  .cols { color:var(--gris); font-size:13px; letter-spacing:.06em; text-transform:uppercase; padding:8px 16px;
+    border-bottom:1px solid var(--linea); margin-bottom:10px; }
+  .cols .der, .datos, .dur { text-align:right; }
+  .fila { padding:8px 16px; border-radius:6px; }
+  .fila:nth-child(odd) { background:rgba(255,255,255,.025); }
+  .num { color:var(--gris); font-size:16px; text-align:right; font-variant-numeric:tabular-nums; }
+  .tema { display:flex; align-items:center; gap:14px; min-width:0; }
+  .cover { width:48px; height:48px; flex:none; border-radius:4px; display:grid; place-items:center;
+    font-size:11px; font-weight:800; letter-spacing:.03em; color:rgba(255,255,255,.95); }
+  .texto { min-width:0; }
+  .titulo { font-size:17px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .artista { font-size:14px; color:var(--gris); margin-top:2px; display:flex; align-items:center; gap:8px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tag { background:#3e3e3e; color:#e0e0e0; font-size:10px; font-weight:700; padding:2px 5px; border-radius:3px; }
+  .album { color:var(--gris); font-size:14px; }
+  .datos, .dur { color:var(--gris); font-size:14px; font-variant-numeric:tabular-nums; }
+  .pie { color:#7a7a7a; font-size:12px; padding:14px 48px 26px; border-top:1px solid var(--linea); margin:0 32px; }
 </style></head><body><div class="tarjeta">
-  <header>
-    <h1>Catálogo de la base de datos</h1>
-    <div class="sub">Documentos de la SEC incluidos en <b>informes_financieros.db</b></div>
-    <div class="kpis">
-      <div class="kpi"><b>7</b><span>documentos</span></div>
-      <div class="kpi"><b>7</b><span>empresas</span></div>
-      <div class="kpi"><b>10.868</b><span>datos extraídos</span></div>
+  <div class="cabecera">
+    <div class="portada-grande"><div style="background:linear-gradient(135deg,#a228bd,#6e2044)">PANW</div><div style="background:linear-gradient(135deg,#28bd3d,#206e64)">SNOW</div><div style="background:linear-gradient(135deg,#bd28a4,#6e2029)">BKNG</div><div style="background:linear-gradient(135deg,#28bd69,#20626e)">ADSK</div></div>
+    <div>
+      <div class="etiqueta">Base de datos</div>
+      <h1>Informes financieros</h1>
+      <div class="meta"><b>informes_financieros.db</b><span class="punto">•</span>7 informes<span class="punto">•</span>10.868 datos extraídos<span class="punto">•</span>17,6 MB</div>
     </div>
-  </header>
-  <table>
-    <thead><tr><th>Empresa</th><th>Tipo</th><th>Periodo</th><th>Descripción</th>
-      <th style="text-align:right">Tamaño</th><th style="text-align:right">Datos</th></tr></thead>
-    <tbody>
-    <tr>
-      <td><div class="emp"><span class="ticker">ADSK</span><div><b>AUTODESK, INC.</b>
-          <div class="sector">Software de diseño (arquitectura, ingeniería)</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2026-01-31</td>
-      <td class="desc">Informe anual del año fiscal 2026 (cierre 2026-01-31), presentado el 2026-03-03.</td>
-      <td class="num">2.6 MB</td>
-      <td class="num">1.593</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">BKNG</span><div><b>Booking Holdings Inc.</b>
-          <div class="sector">Reservas de viajes en línea</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2025-12-31</td>
-      <td class="desc">Informe anual del año fiscal 2025 (cierre 2025-12-31), presentado el 2026-02-18.</td>
-      <td class="num">2.3 MB</td>
-      <td class="num">1.634</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">EBAY</span><div><b>eBay Inc.</b>
-          <div class="sector">Comercio electrónico (marketplace)</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2025-12-31</td>
-      <td class="desc">Informe anual del año fiscal 2025 (cierre 2025-12-31), presentado el 2026-02-19.</td>
-      <td class="num">2.6 MB</td>
-      <td class="num">1.567</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">PANW</span><div><b>Palo Alto Networks, Inc</b>
-          <div class="sector">Ciberseguridad</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2026-07-31</td>
-      <td class="desc">Informe anual del año fiscal 2026 (cierre 2026-07-31), presentado el 2026-09-10.</td>
-      <td class="num">2.9 MB</td>
-      <td class="num">1.823</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">PLTR</span><div><b>Palantir Technologies Inc.</b>
-          <div class="sector">Software de análisis de datos e IA</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2025-12-31</td>
-      <td class="desc">Informe anual del año fiscal 2025 (cierre 2025-12-31), presentado el 2026-02-17.</td>
-      <td class="num">2.1 MB</td>
-      <td class="num">1.086</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">SNOW</span><div><b>SNOWFLAKE INC.</b>
-          <div class="sector">Plataforma de datos en la nube</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2026-01-31</td>
-      <td class="desc">Informe anual del año fiscal 2026 (cierre 2026-01-31), presentado el 2026-03-20.</td>
-      <td class="num">3.0 MB</td>
-      <td class="num">1.796</td>
-    </tr>
-    <tr>
-      <td><div class="emp"><span class="ticker">WDAY</span><div><b>WORKDAY, INC.</b>
-          <div class="sector">Software de recursos humanos y finanzas</div></div></div></td>
-      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
-      <td class="mono">2026-01-31</td>
-      <td class="desc">Informe anual del año fiscal 2026 (cierre 2026-01-31), presentado el 2026-03-06.</td>
-      <td class="num">2.1 MB</td>
-      <td class="num">1.369</td>
-    </tr>
-    </tbody>
-  </table>
-  <footer>10-K = informe anual · 10-Q = informe trimestral · DEF 14A = documento de la junta de accionistas ·
-    DEFA14A = material adicional para la junta</footer>
+  </div>
+  <div class="acciones">
+    <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></div>
+    <div class="mas">•••</div>
+  </div>
+  <div class="lista">
+    <div class="cols"><div class="der">#</div><div>Empresa</div><div>Periodo</div><div class="der">Datos</div><div class="der">Tamaño</div></div>
+    
+    <div class="fila">
+      <div class="num">1</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#a228bd,#6e2044)">PANW</div>
+        <div class="texto"><div class="titulo">Palo Alto Networks, Inc</div>
+          <div class="artista"><span class="tag">10-K</span>Ciberseguridad</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2026-07-31</div>
+      <div class="datos">1.823</div>
+      <div class="dur">2,9 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">2</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#28bd3d,#206e64)">SNOW</div>
+        <div class="texto"><div class="titulo">Snowflake Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Plataforma de datos en la nube</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2026-01-31</div>
+      <div class="datos">1.796</div>
+      <div class="dur">3,0 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">3</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#bd28a4,#6e2029)">BKNG</div>
+        <div class="texto"><div class="titulo">Booking Holdings Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Reservas de viajes en línea</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2025-12-31</div>
+      <div class="datos">1.634</div>
+      <div class="dur">2,3 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">4</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#28bd69,#20626e)">ADSK</div>
+        <div class="texto"><div class="titulo">Autodesk, Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Software de diseño (arquitectura, ingeniería)</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2026-01-31</div>
+      <div class="datos">1.593</div>
+      <div class="dur">2,6 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">5</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#28bd7a,#20596e)">EBAY</div>
+        <div class="texto"><div class="titulo">eBay Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Comercio electrónico (marketplace)</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2025-12-31</div>
+      <div class="datos">1.567</div>
+      <div class="dur">2,6 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">6</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#bd2866,#6e3720)">WDAY</div>
+        <div class="texto"><div class="titulo">Workday, Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Software de recursos humanos y finanzas</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2026-01-31</div>
+      <div class="datos">1.369</div>
+      <div class="dur">2,1 MB</div>
+    </div>
+    <div class="fila">
+      <div class="num">7</div>
+      <div class="tema">
+        <div class="cover" style="background:linear-gradient(135deg,#bd5b28,#696e20)">PLTR</div>
+        <div class="texto"><div class="titulo">Palantir Technologies Inc.</div>
+          <div class="artista"><span class="tag">10-K</span>Software de análisis de datos e IA</div></div>
+      </div>
+      <div class="album">Año fiscal hasta 2025-12-31</div>
+      <div class="datos">1.086</div>
+      <div class="dur">2,1 MB</div>
+    </div>
+  </div>
+  <div class="pie">Ordenado por número de datos extraídos · 10-K = informe anual presentado ante la SEC</div>
 </div></body></html>
