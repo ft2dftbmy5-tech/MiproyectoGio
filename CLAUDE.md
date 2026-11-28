@@ -104,6 +104,20 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
     redondeados, barras del gráfico en verde (año/empresa resaltada) y gris.
     El catálogo de `base-datos/` sigue con el estilo claro original.
 
+16. **Chat con IA en la app** (sección "Pregúntale a la IA", debajo de los hechos del negocio). El usuario eligió
+    **OpenAI, modelo `gpt-6-luna`** (comprobado en la documentación de OpenAI) en vez de Claude integrado.
+    - Llama a `https://api.openai.com/v1/responses` desde el navegador (`reasoning.effort: low`), con
+      instrucciones en español que incluyen las cifras de las 7 empresas y el resumen de la elegida.
+      Una conversación por empresa, preguntas sugeridas, modelo editable.
+    - La **clave de OpenAI la escribe el usuario en la página** y se guarda solo en localStorage de su navegador.
+      NUNCA guardar una clave en el repositorio (es público).
+    - El artifact de Claude **no puede llamar a OpenAI** (CSP): muestra un aviso con el enlace a la versión web.
+    - `crear_app_informes.py` genera ahora **dos archivos**: `app-informes/artifact.html` (para publicar en Claude,
+      con `url` del artifact) y `app-informes/index.html` (página completa para **GitHub Pages**).
+    - GitHub Pages lo tiene que activar el usuario (Settings → Pages → Deploy from a branch → main / root);
+      Claude no tiene permiso. Web: https://ft2dftbmy5-tech.github.io/MiproyectoGio/app-informes/
+      Se añadió `.nojekyll` en la raíz.
+
 ### Consejos que le di al usuario
 - Este chat **es** Claude Code (no hay otro "Claude Code" aparte): la diferencia es con el chat normal
   de Claude, que no tiene ordenador ni conexión con GitHub.
@@ -116,6 +130,7 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
 
 - [ ] ¿Quiere gráficos comparativos, fichas por empresa o Excel de los informes financieros?
       (al crear el proyecto solo pidió la base de datos).
+- [ ] Comprobar que el usuario activó GitHub Pages y que el chat funciona con su clave y `gpt-6-luna`.
 - [ ] ¿Quiere añadir más empresas a la app (p. ej. los 10-K de Coca-Cola, JPMorgan, Nike y Starbucks de `documentos-sec/`)?
 - [ ] Preguntar **qué tiene que hacer en su clase** con los documentos de la SEC
       (resúmenes, comparación financiera, gráficos, preguntas…).
