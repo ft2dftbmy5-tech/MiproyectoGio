@@ -48,11 +48,19 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
    - Johnson & Johnson: 10-Q (jun 2026)
    - Starbucks: 10-K (año fiscal hasta sep 2025)
    - Nvidia: DEF 14A (2026)
+9. Se creó una **base de datos SQLite** (`base-datos/documentos_sec.db`) con los últimos 5 archivos que
+   mandó (Walmart DEFA14A, J&J 10-Q, Starbucks 10-K, Nvidia DEF 14A, Coca-Cola 10-K).
+   - Tablas: `empresas`, `documentos`, `tipos_documento`, `datos` (6.744 datos XBRL) y la vista
+     `resumen_financiero` (ingresos, beneficio, activos, beneficio por acción…).
+   - Se genera con `python3 scripts/crear_base_datos.py`. Explicación y consultas en `base-datos/README.md`.
+   - El Walmart DEFA14A no tiene datos XBRL (es una imagen): solo aparece en el catálogo.
+   - El usuario no puede abrir el .db en el iPad fácilmente: ofrécele hacer las consultas por él.
 
 ## Pendiente
 
 - [ ] Preguntar **qué tiene que hacer en su clase** con los documentos de la SEC
       (resúmenes, comparación financiera, gráficos, preguntas…).
+- [ ] ¿Quiere ampliar la base de datos a los 17 documentos o exportarla a Excel/CSV?
 - [ ] Decidir si quiere que el repositorio pase a ser **privado** (Settings → Change visibility).
 
 ## Reglas para Claude
