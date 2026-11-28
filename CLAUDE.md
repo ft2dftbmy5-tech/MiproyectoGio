@@ -55,6 +55,9 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
    - Se genera con `python3 scripts/crear_base_datos.py`. Explicación y consultas en `base-datos/README.md`.
    - El Walmart DEFA14A no tiene datos XBRL (es una imagen): solo aparece en el catálogo.
    - El usuario no puede abrir el .db en el iPad fácilmente: ofrécele hacer las consultas por él.
+10. Se creó una **imagen del catálogo** (`base-datos/catalogo.png`, generada desde `catalogo.html` con
+    `scripts/crear_imagen_catalogo.py` + captura con Playwright). Aparece en `base-datos/README.md`.
+    Al usuario le gusta ver los resultados como imagen: es lo más cómodo en el iPad.
 
 ## Pendiente
 

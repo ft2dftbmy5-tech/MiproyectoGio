@@ -2,6 +2,8 @@
 
 Archivo: **`documentos_sec.db`** (formato SQLite)
 
+![Catálogo de la base de datos](catalogo.png)
+
 Contiene la información de **5 documentos** de la SEC y **6.744 datos** extraídos de ellos.
 
 | Empresa | Documento | Datos extraídos |
@@ -84,4 +86,5 @@ Desde la raíz del repositorio:
 
 ```
 python3 scripts/crear_base_datos.py
+python3 scripts/crear_imagen_catalogo.py   # crea catalogo.html; la imagen catalogo.png se saca con un navegador
 ```

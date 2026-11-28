@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<style>
+  body { margin:0; background:#f1f5f9; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#0f172a; }
+  .tarjeta { width:1180px; margin:32px; background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(0,0,0,.08); overflow:hidden; }
+  header { padding:28px 32px 20px; border-bottom:1px solid #e2e8f0; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .sub { color:#64748b; font-size:15px; }
+  .kpis { display:flex; gap:16px; margin-top:18px; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 16px; }
+  .kpi b { display:block; font-size:22px; } .kpi span { color:#64748b; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; background:#f8fafc; color:#475569; font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding:12px 16px; }
+  td { padding:14px 16px; border-top:1px solid #f1f5f9; vertical-align:middle; }
+  .emp { display:flex; align-items:center; gap:12px; }
+  .ticker { background:#0f172a; color:#fff; font-weight:700; font-size:12px; border-radius:6px; padding:6px 8px; min-width:40px; text-align:center; }
+  .sector { color:#64748b; font-size:12px; margin-top:2px; }
+  .tipo { color:#fff; font-weight:600; font-size:12px; border-radius:999px; padding:4px 10px; white-space:nowrap; }
+  .mono { font-family:ui-monospace,Menlo,monospace; white-space:nowrap; }
+  .desc { color:#334155; max-width:380px; }
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .nulo { color:#94a3b8; font-style:italic; }
+  footer { padding:14px 32px; color:#64748b; font-size:12px; border-top:1px solid #e2e8f0; }
+</style></head><body><div class="tarjeta">
+  <header>
+    <h1>Catálogo de la base de datos</h1>
+    <div class="sub">Documentos de la SEC incluidos en <b>documentos_sec.db</b></div>
+    <div class="kpis">
+      <div class="kpi"><b>5</b><span>documentos</span></div>
+      <div class="kpi"><b>5</b><span>empresas</span></div>
+      <div class="kpi"><b>6.744</b><span>datos extraídos</span></div>
+    </div>
+  </header>
+  <table>
+    <thead><tr><th>Empresa</th><th>Tipo</th><th>Periodo</th><th>Descripción</th>
+      <th style="text-align:right">Tamaño</th><th style="text-align:right">Datos</th></tr></thead>
+    <tbody>
+    <tr>
+      <td><div class="emp"><span class="ticker">WMT</span><div><b>Walmart Inc.</b>
+          <div class="sector">Comercio minorista</div></div></div></td>
+      <td><span class="tipo" style="background:#a855f7">DEFA14A</span></td>
+      <td class="mono">2026-04</td>
+      <td class="desc">Aviso de voto para la junta anual de accionistas del 4 de junio de 2026.</td>
+      <td class="num">29 KB</td>
+      <td class="num"><span class="nulo">Sin datos (imagen)</span></td>
+    </tr>
+    <tr>
+      <td><div class="emp"><span class="ticker">JNJ</span><div><b>Johnson &amp; Johnson</b>
+          <div class="sector">Salud y farmacéutica</div></div></div></td>
+      <td><span class="tipo" style="background:#0891b2">10-Q</span></td>
+      <td class="mono">2026-06-28</td>
+      <td class="desc">Informe trimestral: trimestre cerrado el 28 de junio de 2026.</td>
+      <td class="num">2.6 MB</td>
+      <td class="num">2.235</td>
+    </tr>
+    <tr>
+      <td><div class="emp"><span class="ticker">SBUX</span><div><b>Starbucks Corporation</b>
+          <div class="sector">Restaurantes y cafeterías</div></div></div></td>
+      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
+      <td class="mono">2025-09-28</td>
+      <td class="desc">Informe anual: año fiscal cerrado el 28 de septiembre de 2025.</td>
+      <td class="num">3.0 MB</td>
+      <td class="num">1.885</td>
+    </tr>
+    <tr>
+      <td><div class="emp"><span class="ticker">NVDA</span><div><b>NVIDIA Corporation</b>
+          <div class="sector">Tecnología (semiconductores)</div></div></div></td>
+      <td><span class="tipo" style="background:#7c3aed">DEF 14A</span></td>
+      <td class="mono">2026</td>
+      <td class="desc">Proxy de la junta anual de accionistas 2026 (consejeros, sueldos, propuestas).</td>
+      <td class="num">1.4 MB</td>
+      <td class="num">76</td>
+    </tr>
+    <tr>
+      <td><div class="emp"><span class="ticker">KO</span><div><b>The Coca-Cola Company</b>
+          <div class="sector">Bebidas</div></div></div></td>
+      <td><span class="tipo" style="background:#2563eb">10-K</span></td>
+      <td class="mono">2024-12-31</td>
+      <td class="desc">Informe anual: año fiscal cerrado el 31 de diciembre de 2024.</td>
+      <td class="num">3.7 MB</td>
+      <td class="num">2.548</td>
+    </tr>
+    </tbody>
+  </table>
+  <footer>10-K = informe anual · 10-Q = informe trimestral · DEF 14A = documento de la junta de accionistas ·
+    DEFA14A = material adicional para la junta</footer>
+</div></body></html>
