@@ -39,6 +39,15 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
 5. Hablamos de por qué conviene **trabajar en el chat de Claude** (donde se hace el trabajo)
    y **guardar en GitHub** (donde queda guardado de forma permanente y se puede compartir).
 6. Se creó este archivo de memoria.
+7. El usuario aprendió a subir archivos desde la web de GitHub (botón "+" junto al botón verde
+   "Code" → "Upload files" → "choose your files" → "Commit changes").
+   Un intento falló con "file is too large": la web de GitHub solo acepta archivos de hasta 25 MB.
+   Para archivos más grandes (hasta 100 MB), que los mande por el chat y Claude los sube.
+8. Mandó 5 archivos más por el chat. 2 eran duplicados (Walmart DEFA14A y Coca-Cola 10-K) y no se
+   subieron otra vez. Se añadieron 3 nuevos:
+   - Johnson & Johnson: 10-Q (jun 2026)
+   - Starbucks: 10-K (año fiscal hasta sep 2025)
+   - Nvidia: DEF 14A (2026)
 
 ## Pendiente
 
