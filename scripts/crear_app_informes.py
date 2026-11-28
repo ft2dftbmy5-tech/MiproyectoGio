@@ -7,6 +7,8 @@ Uso (desde la raíz del repositorio):
     python3 scripts/crear_app_informes.py
 """
 
+import colorsys
+import hashlib
 import json
 import sqlite3
 from datetime import date
@@ -30,6 +32,15 @@ INDICADORES = {
     "caja": ["CashAndCashEquivalentsAtCarryingValue"],
 }
 DE_BALANCE = {"activos", "pasivos", "patrimonio", "caja"}  # valor a una fecha, no de un periodo
+
+
+def portada(ticker):
+    """Dos colores estables por empresa (los mismos que en scripts/crear_imagen_catalogo_oscuro.py)."""
+    h = int(hashlib.md5(ticker.encode()).hexdigest()[:4], 16) / 0xFFFF
+    a = colorsys.hls_to_rgb(h, 0.45, 0.65)
+    b = colorsys.hls_to_rgb((h + 0.12) % 1, 0.28, 0.55)
+    hexa = lambda c: "#" + "".join(f"{int(x * 255):02x}" for x in c)
+    return [hexa(a), hexa(b)]
 
 
 def dias(a, b):
@@ -71,6 +82,7 @@ def main():
             "ticker": ticker,
             "nombre": resumenes.get(ticker, {}).get("nombre", nombre),
             "sector": sector,
+            "colores": portada(ticker),
             "cierre": cierre,
             "presentado": ruta.split("_")[-1].removesuffix(".html"),
             "archivo": ruta,

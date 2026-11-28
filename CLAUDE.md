@@ -97,6 +97,13 @@ Claude lo lee al empezar cada sesión con este repositorio. **Mantenlo actualiza
     (fondo oscuro, acento verde, cabecera tipo playlist con portada de 4 tickers, filas numeradas tipo lista
     de canciones con "portada" de color por empresa). Regenera `informes-financieros/catalogo.png`.
 
+15. Se aplicó el **mismo estilo oscuro tipo Spotify a la app** (`app-informes/plantilla.html`, versión 2 del
+    artifact, mismo enlace): solo modo oscuro (elegido a propósito), acento verde #1ed760, fuente Figtree,
+    "Tu biblioteca" con portada de color por empresa (colores calculados en `crear_app_informes.py` con la
+    misma función que el catálogo), cabecera tipo playlist con el color de la empresa, chips y botones
+    redondeados, barras del gráfico en verde (año/empresa resaltada) y gris.
+    El catálogo de `base-datos/` sigue con el estilo claro original.
+
 ### Consejos que le di al usuario
 - Este chat **es** Claude Code (no hay otro "Claude Code" aparte): la diferencia es con el chat normal
   de Claude, que no tiene ordenador ni conexión con GitHub.

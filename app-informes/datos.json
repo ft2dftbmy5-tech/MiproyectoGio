@@ -3,6 +3,10 @@
   "ticker": "ADSK",
   "nombre": "Autodesk",
   "sector": "Software de diseño (arquitectura, ingeniería)",
+  "colores": [
+   "#28bd69",
+   "#20626e"
+  ],
   "cierre": "2026-01-31",
   "presentado": "2026-03-03",
   "archivo": "informes-financieros/10-K/ADSK_10-K_2026-03-03.html",
@@ -107,6 +111,10 @@
   "ticker": "BKNG",
   "nombre": "Booking Holdings",
   "sector": "Reservas de viajes en línea",
+  "colores": [
+   "#bd28a4",
+   "#6e2029"
+  ],
   "cierre": "2025-12-31",
   "presentado": "2026-02-18",
   "archivo": "informes-financieros/10-K/BKNG_10-K_2026-02-18.html",
@@ -203,6 +211,10 @@
   "ticker": "EBAY",
   "nombre": "eBay",
   "sector": "Comercio electrónico (marketplace)",
+  "colores": [
+   "#28bd7a",
+   "#20596e"
+  ],
   "cierre": "2025-12-31",
   "presentado": "2026-02-19",
   "archivo": "informes-financieros/10-K/EBAY_10-K_2026-02-19.html",
@@ -314,6 +326,10 @@
   "ticker": "PANW",
   "nombre": "Palo Alto Networks",
   "sector": "Ciberseguridad",
+  "colores": [
+   "#a228bd",
+   "#6e2044"
+  ],
   "cierre": "2026-07-31",
   "presentado": "2026-09-10",
   "archivo": "informes-financieros/10-K/PANW_10-K_2026-09-10.html",
@@ -426,6 +442,10 @@
   "ticker": "PLTR",
   "nombre": "Palantir Technologies",
   "sector": "Software de análisis de datos e IA",
+  "colores": [
+   "#bd5b28",
+   "#696e20"
+  ],
   "cierre": "2025-12-31",
   "presentado": "2026-02-17",
   "archivo": "informes-financieros/10-K/PLTR_10-K_2026-02-17.html",
@@ -536,6 +556,10 @@
   "ticker": "SNOW",
   "nombre": "Snowflake",
   "sector": "Plataforma de datos en la nube",
+  "colores": [
+   "#28bd3d",
+   "#206e64"
+  ],
   "cierre": "2026-01-31",
   "presentado": "2026-03-20",
   "archivo": "informes-financieros/10-K/SNOW_10-K_2026-03-20.html",
@@ -645,6 +669,10 @@
   "ticker": "WDAY",
   "nombre": "Workday",
   "sector": "Software de recursos humanos y finanzas",
+  "colores": [
+   "#bd2866",
+   "#6e3720"
+  ],
   "cierre": "2026-01-31",
   "presentado": "2026-03-06",
   "archivo": "informes-financieros/10-K/WDAY_10-K_2026-03-06.html",

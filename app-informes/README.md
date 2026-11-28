@@ -1,6 +1,7 @@
 # 📈 App reportes financieros
 
-App web que resume los informes anuales (10-K) de empresas de EE. UU., siguiendo la maqueta de la clase:
+App web que resume los informes anuales (10-K) de empresas de EE. UU., siguiendo la maqueta de la clase,
+con diseño oscuro de reproductor de música (acento verde, una "portada" de color por empresa):
 
 | Zona | Contenido |
 |---|---|

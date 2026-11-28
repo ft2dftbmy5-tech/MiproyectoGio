@@ -2,117 +2,142 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: la maqueta — título arriba, listado de empresas a la izquierda,
-   gráfico arriba a la derecha y hechos del negocio debajo. En móvil, todo en una columna. */
+/* Layout: la maqueta con estilo de reproductor de música — biblioteca de empresas a la izquierda,
+   cabecera tipo playlist de la empresa elegida, gráfico y hechos del negocio debajo.
+   Diseño solo oscuro (elegido a propósito). En móvil, todo en una columna. */
 :root {
-  --bg: #eef1f4; --panel: #ffffff; --ink: #14202e; --muted: #5b6878; --line: #d9dfe6;
-  --accent: #1d5fd1; --accent-soft: #e3ecfb; --pos: #18794e; --neg: #c2352b; --bar-dim: #b8c3d1;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fondo: #000000; --panel: #121212; --elev: #1f1f1f; --elev2: #2a2a2a; --texto: #ffffff; --gris: #a7a7a7;
+  --linea: #2a2a2a; --verde: #1ed760; --verde-osc: #169c46; --barra: #535353; --rojo: #f3727f;
+  --sans: Figtree, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  /* tokens que usa el gráfico */
+  --accent: var(--verde); --bar-dim: var(--barra); --neg: var(--rojo); --muted: var(--gris); --line: var(--linea); --ink: var(--texto);
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e141b; --panel: #161e28; --ink: #e6ebf1; --muted: #93a0b0; --line: #2a3542;
-  --accent: #6b9cff; --accent-soft: #1d2b44; --pos: #4cc38a; --neg: #ff7a6e; --bar-dim: #3a4757; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0e141b; --panel: #161e28; --ink: #e6ebf1; --muted: #93a0b0; --line: #2a3542;
-  --accent: #6b9cff; --accent-soft: #1d2b44; --pos: #4cc38a; --neg: #ff7a6e; --bar-dim: #3a4757; color-scheme: dark; }
-
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
-.app { max-width: 1280px; margin: 0 auto; padding-block: 20px 32px;
+body { background: var(--fondo); color: var(--texto); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+.app { max-width: 1320px; margin: 0 auto; padding-block: 8px 24px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 16px; }
-header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
-header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
-.cuerpo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
-.derecha { display: grid; gap: 16px; min-width: 0; }
-.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  display: grid; gap: 8px; }
+header { padding: 10px 12px 4px; display: flex; align-items: center; gap: 12px; }
+header .logo { width: 32px; height: 32px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; flex: none; }
+header .logo svg { width: 18px; height: 18px; fill: #000; }
+header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--gris); font-size: 13px; }
+.panel { background: var(--panel); border-radius: 8px; min-width: 0; }
+.cuerpo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 8px; align-items: start; }
+.derecha { display: grid; gap: 8px; min-width: 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--gris); }
 
-/* Listado de empresas */
-.lista { padding: 14px 10px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
-.lista .eyebrow { padding: 0 8px 8px; }
+/* Biblioteca de empresas */
+.lista { padding: 14px 8px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.lista .eyebrow { padding: 0 10px 10px; font-size: 16px; color: var(--texto); letter-spacing: 0; }
 .lista ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.empresa { width: 100%; display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; text-align: left;
-  background: none; border: 0; border-radius: 8px; padding: 9px 8px; color: inherit; font: inherit; cursor: pointer; }
-.empresa:hover { background: var(--bg); }
-.empresa:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.empresa[aria-current="true"] { background: var(--accent-soft); }
-.ticker { font-family: var(--mono); font-weight: 500; font-size: 12px; text-align: center; padding: 4px 0;
-  border-radius: 6px; border: 1px solid var(--line); background: var(--panel); }
-.empresa[aria-current="true"] .ticker { background: var(--accent); border-color: var(--accent); color: #fff; }
-.empresa b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
-.empresa small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; margin-top: 1px; }
-.empresa .informe { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.empresa { width: 100%; display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; text-align: left;
+  background: none; border: 0; border-radius: 6px; padding: 8px; color: inherit; font: inherit; cursor: pointer; }
+.empresa:hover { background: var(--elev); }
+.empresa:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; }
+.empresa[aria-current="true"] { background: var(--elev2); }
+.empresa[aria-current="true"] b { color: var(--verde); }
+.ticker { width: 48px; height: 48px; border-radius: 4px; display: grid; place-items: center;
+  font-weight: 800; font-size: 11px; letter-spacing: .03em; color: rgba(255,255,255,.95); }
+.empresa b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.empresa small { display: block; color: var(--gris); font-size: 13px; line-height: 1.3; margin-top: 2px; }
+.empresa .informe { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gris); margin-top: 2px; }
+.empresa .informe i { font-style: normal; background: var(--elev2); color: #ddd; font-size: 10px; font-weight: 700; padding: 1px 4px; border-radius: 3px; }
 
-/* Cabecera de la empresa + indicadores */
-.ficha { padding: 18px 20px 20px; display: grid; gap: 16px; }
-.ficha-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: baseline; }
-.ficha-top h2 { margin: 0; font-size: 22px; font-weight: 700; }
-.ficha-top .meta { color: var(--muted); font-size: 13px; font-family: var(--mono); }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
-.kpi .eyebrow { font-size: 10px; }
-.kpi .valor { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
-.kpi .nota { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.sube { color: var(--pos); } .baja { color: var(--neg); }
+/* Cabecera tipo playlist */
+.ficha { overflow: hidden; display: grid; }
+.banner { display: flex; gap: 24px; align-items: flex-end; padding: 28px 24px 24px; transition: background .3s; }
+.cover-grande { width: 168px; height: 168px; flex: none; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.5);
+  display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: .02em; color: rgba(255,255,255,.95); }
+.banner-texto { min-width: 0; }
+.etiqueta { font-size: 13px; font-weight: 600; }
+.banner h2 { margin: 4px 0 10px; font-size: clamp(32px, 6vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+.banner .meta { font-size: 14px; color: #e8e8e8; }
+.banner .meta b { color: #fff; }
+.contenido { padding: 4px 24px 22px; display: grid; gap: 18px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: var(--elev); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.kpi .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.kpi .valor { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; white-space: nowrap; }
+.kpi .nota { font-size: 12px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.sube { color: var(--verde); } .baja { color: var(--rojo); }
 
-/* Gráfico */
+/* Controles y gráfico */
 .controles { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; align-items: center; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px;
-  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
-.chip:hover { border-color: var(--accent); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
-.chip:focus-visible, .modo button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.modo { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.modo button { border: 0; background: var(--panel); color: var(--muted); font: inherit; font-size: 13px; padding: 6px 12px; cursor: pointer; }
-.modo button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 0; background: var(--elev2); color: var(--texto); font: inherit; font-size: 14px;
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.chip:hover { background: #3a3a3a; }
+.chip[aria-pressed="true"] { background: var(--texto); color: #000; font-weight: 600; }
+.chip:focus-visible, .modo button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+.modo { display: inline-flex; gap: 4px; background: var(--elev); border-radius: 999px; padding: 4px; }
+.modo button { border: 0; background: none; color: var(--gris); font: inherit; font-size: 14px; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+.modo button[aria-pressed="true"] { background: var(--verde); color: #000; font-weight: 700; }
 .grafico { position: relative; height: 300px; }
-.pie-grafico { font-size: 12px; color: var(--muted); }
+.pie-grafico { font-size: 13px; color: var(--gris); }
 
 /* Hechos del negocio */
-.hechos { padding: 18px 20px 20px; display: grid; gap: 18px; }
-.hechos h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-.hechos p { margin: 0; max-width: 72ch; }
+.hechos { padding: 22px 24px 24px; display: grid; gap: 20px; }
+.hechos > .eyebrow { font-size: 22px; font-weight: 800; color: var(--texto); letter-spacing: -0.01em; }
+.hechos h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.hechos p { margin: 0; max-width: 72ch; color: #d6d6d6; }
 .col2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
-.hechos ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-.destacados { display: grid; gap: 8px; }
-.destacado { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
-.riesgos li::marker { color: var(--neg); }
-.fuente { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
-.fuente a { color: var(--accent); }
+.hechos ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: #d6d6d6; }
+.estrategia li::marker { color: var(--verde); }
+.riesgos li::marker { color: var(--rojo); }
+.destacados { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.destacado { background: var(--elev); border-radius: 8px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+.destacado::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--verde); }
+.fuente { font-size: 13px; color: var(--gris); border-top: 1px solid var(--linea); padding-top: 14px; }
+.fuente a { color: var(--texto); font-weight: 600; }
+.fuente a:hover { color: var(--verde); }
 
 @media (max-width: 900px) {
   .cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .lista { position: static; padding: 10px; }
-  .lista ul { grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+  .lista { position: static; padding: 10px 6px; }
+  .lista ul { grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); overflow-x: auto; padding-bottom: 4px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .col2 { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) { .grafico { height: 260px; } .kpi .valor { font-size: 19px; } }
+@media (max-width: 560px) {
+  .banner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px 16px 18px; }
+  .cover-grande { width: 120px; height: 120px; font-size: 24px; }
+  .contenido, .hechos { padding-left: 16px; padding-right: 16px; }
+  .grafico { height: 260px; } .kpi .valor { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .banner { transition: none; } }
 </style>
 
 <div class="app">
   <header>
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h3V9H4zm6.5 0h3V4h-3zM17 19h3v-7h-3z"/></svg></div>
+    <div>
     <h1>App reportes financieros</h1>
     <p>Resúmenes de los informes anuales (10-K) de empresas de EE. UU. presentados ante la SEC. Cifras en dólares.</p>
+    </div>
   </header>
 
   <div class="cuerpo">
     <nav class="panel lista" aria-label="Empresas">
-      <div class="eyebrow" id="cuenta-empresas">Empresas</div>
+      <div class="eyebrow" id="cuenta-empresas">Tu biblioteca</div>
       <ul id="lista"></ul>
     </nav>
 
     <main class="derecha">
       <section class="panel ficha" aria-labelledby="nombre-empresa">
-        <div class="ficha-top">
-          <h2 id="nombre-empresa"></h2>
-          <span class="meta" id="meta-empresa"></span>
+        <div class="banner" id="banner">
+          <div class="cover-grande" id="cover-grande" aria-hidden="true"></div>
+          <div class="banner-texto">
+            <div class="etiqueta">Informe anual · 10-K</div>
+            <h2 id="nombre-empresa"></h2>
+            <div class="meta" id="meta-empresa"></div>
+          </div>
         </div>
+        <div class="contenido">
         <div class="kpis" id="kpis"></div>
         <div class="controles">
           <div class="chips" id="indicadores" role="group" aria-label="Indicador del gráfico"></div>
@@ -123,6 +148,7 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
         </div>
         <div class="grafico"><canvas id="grafico" aria-label="Gráfico de indicadores financieros" role="img"></canvas></div>
         <div class="pie-grafico" id="pie-grafico"></div>
+        </div>
       </section>
 
       <section class="panel hechos" aria-label="Hechos importantes del negocio" id="hechos"></section>
@@ -187,7 +213,7 @@ function variacion(u) {
 }
 
 function pintarLista() {
-  document.getElementById("cuenta-empresas").textContent = `${EMPRESAS.length} empresas`;
+  document.getElementById("cuenta-empresas").textContent = `Tu biblioteca · ${EMPRESAS.length} empresas`;
   const ul = document.getElementById("lista");
   ul.innerHTML = "";
   for (const e of EMPRESAS) {
@@ -198,9 +224,10 @@ function pintarLista() {
     b.dataset.ticker = e.ticker;
     b.innerHTML = `<span class="ticker"></span><span><b></b><small></small><span class="informe"></span></span>`;
     b.querySelector(".ticker").textContent = e.ticker;
+    b.querySelector(".ticker").style.background = `linear-gradient(135deg, ${e.colores[0]}, ${e.colores[1]})`;
     b.querySelector("b").textContent = e.nombre;
     b.querySelector("small").textContent = e.sector;
-    b.querySelector(".informe").textContent = `10-K · ${anioFiscal(e.cierre)}`;
+    b.querySelector(".informe").innerHTML = `<i>10-K</i>${anioFiscal(e.cierre)}`;
     b.addEventListener("click", () => seleccionar(e.ticker));
     li.append(b);
     ul.append(li);
@@ -306,7 +333,7 @@ function pintarHechos(emp) {
     </div>
     <div class="destacados">${r.hechos.map((h) => `<div class="destacado">${esc(h)}</div>`).join("")}</div>
     <div class="col2">
-      <div><h3>Estrategia</h3><ul>${lista(r.estrategia)}</ul></div>
+      <div><h3>Estrategia</h3><ul class="estrategia">${lista(r.estrategia)}</ul></div>
       <div><h3>Principales riesgos</h3><ul class="riesgos">${lista(r.riesgos)}</ul></div>
     </div>
     <div class="fuente">Fuente: informe anual 10-K de ${esc(emp.nombre)}, año fiscal cerrado el ${fechaLarga(emp.cierre)},
@@ -327,7 +354,15 @@ function pintar() {
     }
   });
   document.getElementById("nombre-empresa").textContent = emp.nombre;
-  document.getElementById("meta-empresa").textContent = `${emp.ticker} · ${emp.sector}`;
+  const [c1, c2] = emp.colores;
+  document.getElementById("banner").style.background = `linear-gradient(180deg, ${c1} 0%, ${c2} 70%, var(--panel) 100%)`;
+  const cover = document.getElementById("cover-grande");
+  cover.textContent = emp.ticker;
+  cover.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+  document.getElementById("meta-empresa").innerHTML = "";
+  const meta = document.getElementById("meta-empresa");
+  const b = document.createElement("b"); b.textContent = emp.ticker;
+  meta.append(b, ` • ${emp.sector} • ${anioFiscal(emp.cierre)} • presentado el ${fechaLarga(emp.presentado)}`);
   document.getElementById("modo-evolucion").setAttribute("aria-pressed", String(estado.modo === "evolucion"));
   document.getElementById("modo-comparar").setAttribute("aria-pressed", String(estado.modo === "comparar"));
   pintarKpis(emp);
